@@ -1,0 +1,16 @@
+<h2>Prompt Library</h2>
+
+<p *ngIf="loading">Loading prompts...</p>
+<p *ngIf="error">{{ error }}</p>
+
+<div *ngIf="!loading && prompts.length === 0" class="card">
+  No prompts yet. Add your first one.
+</div>
+
+<div class="card" *ngFor="let prompt of prompts">
+  <div class="row">
+    <h3>{{ prompt.title }}</h3>
+    <span class="badge">Complexity: {{ prompt.complexity }}</span>
+  </div>
+  <a [routerLink]="['/prompts', prompt.id]">View details</a>
+</div>

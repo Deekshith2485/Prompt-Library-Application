@@ -1,0 +1,24 @@
+<h2>Add Prompt</h2>
+
+<form [formGroup]="promptForm" (ngSubmit)="submit()" class="card">
+  <label>Title</label>
+  <input type="text" formControlName="title" />
+  <p class="error" *ngIf="promptForm.controls.title.touched && promptForm.controls.title.invalid">
+    Title must be at least 3 characters.
+  </p>
+
+  <label>Content</label>
+  <textarea rows="6" formControlName="content"></textarea>
+  <p class="error" *ngIf="promptForm.controls.content.touched && promptForm.controls.content.invalid">
+    Content must be at least 20 characters.
+  </p>
+
+  <label>Complexity (1-10)</label>
+  <input type="number" formControlName="complexity" min="1" max="10" />
+  <p class="error" *ngIf="promptForm.controls.complexity.touched && promptForm.controls.complexity.invalid">
+    Complexity must be between 1 and 10.
+  </p>
+
+  <p class="error" *ngIf="serverError">{{ serverError }}</p>
+  <button type="submit" [disabled]="submitting">Create Prompt</button>
+</form>

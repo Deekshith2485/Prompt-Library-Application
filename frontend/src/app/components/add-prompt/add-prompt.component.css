@@ -1,0 +1,24 @@
+.card {
+  display: grid;
+  gap: 8px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+input,
+textarea,
+button {
+  padding: 8px;
+  font-size: 14px;
+}
+
+.error {
+  color: #b91c1c;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}

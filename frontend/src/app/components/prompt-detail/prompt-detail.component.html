@@ -1,0 +1,10 @@
+<p *ngIf="loading">Loading prompt details...</p>
+<p *ngIf="error">{{ error }}</p>
+
+<section *ngIf="prompt" class="card">
+  <h2>{{ prompt.title }}</h2>
+  <p><strong>Complexity:</strong> {{ prompt.complexity }}</p>
+  <p><strong>Views:</strong> {{ prompt.view_count }}</p>
+  <hr />
+  <p class="content">{{ prompt.content }}</p>
+</section>
